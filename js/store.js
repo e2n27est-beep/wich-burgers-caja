@@ -3,6 +3,8 @@
  * Los dos sitios viven en el mismo dominio de GitHub Pages, así que comparten
  * localStorage: lo que guarda uno lo lee el otro, y el evento "storage" avisa
  * de los cambios sin recargar.
+ * Entre dispositivos distintos (celular del cliente, compu de la caja) los
+ * datos viajan por js/sync.js, que avisa con el evento "wb-remote".
  */
 (function () {
   'use strict';
@@ -213,6 +215,7 @@
     window.addEventListener('storage', function (e) {
       if (e.key === null || (e.key && e.key.indexOf(P) === 0)) fn(e.key);
     });
+    window.addEventListener('wb-remote', function (e) { fn(e.detail === undefined ? null : e.detail); });
   }
 
   window.WB = {

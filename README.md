@@ -25,13 +25,17 @@ Están escritos en la pantalla de ingreso. **Este ingreso no es seguridad real**
 
 ## Conexión con el sitio del cliente
 
-Este panel y el sitio del cliente (`wich-burgers-cliente`) comparten los datos del navegador (`localStorage`) porque están publicados en el mismo dominio de GitHub Pages. Abrí los dos **en el mismo navegador**: los pedidos hechos en el cliente aparecen acá solos, y los cambios del Menú se ven en el cliente sin recargar. En dos dispositivos distintos no se comunican.
+Este panel y el sitio del cliente (`wich-burgers-cliente`) están conectados aunque estén en dispositivos distintos: un pedido hecho desde cualquier celular aparece acá solo, con sonido; y lo que cambies acá (estado del pedido, Menú, abierto/cerrado, Reiniciar demo) le llega al cliente sin recargar. Las fotos que subas a un producto nuevo solo se ven en este navegador.
+
+Cómo funciona: en el mismo navegador los dos sitios comparten `localStorage` (mismo dominio de GitHub Pages). Entre dispositivos distintos se mandan mensajes por [ntfy.sh](https://ntfy.sh), un servicio público y gratuito (`js/sync.js`). Si dos celulares sacan el mismo número de pedido a la vez, la caja le da otro al segundo y su pantalla se actualiza.
+
+**Solo para la demo:** el canal de ntfy.sh es público (cualquiera que lea el código puede leerlo) y guarda los mensajes 12 horas. Usá solo datos inventados. Si ntfy.sh no responde, cada dispositivo sigue andando por su cuenta. El sistema real reemplaza esto por la base de datos de WordPress.
 
 El cliente atiende de martes a domingo de 20 a 23 h. Para mostrar la demo a cualquier hora, abrí el cliente con `?abierto=1` al final de la dirección.
 
 ## Detalles técnicos
 
 - HTML, CSS y JavaScript sin frameworks ni compilación. GitHub Pages lo sirve tal cual.
-- `js/data.js` (menú, promos y pedidos de ejemplo) y `js/store.js` son idénticos en los dos sitios.
+- `js/data.js` (menú, promos y pedidos de ejemplo), `js/store.js` y `js/sync.js` son idénticos en los dos sitios.
 - Fuentes (Fredoka, Montserrat y Anton, licencia OFL) e imágenes incluidas en el sitio. No usa CDNs.
 - Para probarlo en la compu: `python -m http.server` dentro de la carpeta que contiene los dos sitios, y abrir `http://localhost:8000/wich-burgers-caja/`.
